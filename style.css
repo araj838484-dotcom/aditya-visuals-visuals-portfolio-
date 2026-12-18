@@ -73,3 +73,59 @@
     grid-template-columns: 1fr;
   }
 }
+/* Project Gallery */
+#project-gallery {
+  margin-top: 60px;
+  padding: 40px 0;
+}
+
+#gallery-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+#gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.gallery-project {
+  background: #fff;
+  border: 1px solid #e5e5df;
+  border-radius: 12px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.gallery-project video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #111;
+}
+
+.gallery-project h4 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+  margin: 14px 0 6px;
+}
+
+.gallery-project p {
+  font-size: 13px;
+  color: #777973;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  #gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #gallery-title {
+    font-size: 23px;
+  }
+}
