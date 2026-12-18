@@ -102,8 +102,8 @@
 
 .gallery-project video {
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
   border-radius: 8px;
   background: #111;
 }
