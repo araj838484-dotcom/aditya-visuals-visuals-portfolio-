@@ -63,5 +63,75 @@
         scrollTrigger: { trigger: el, start: 'top 90%' }
       }));
     }
+  });  // Portfolio project gallery
+  const categoryCards = document.querySelectorAll('.category-card');
+  const categoryGrid = document.querySelector('.category-grid');
+
+  const gallery = document.createElement('div');
+  gallery.id = 'project-gallery';
+  gallery.innerHTML = `
+    <h3 id="gallery-title">All Projects</h3>
+    <div id="gallery-grid"></div>
+  `;
+  categoryGrid.insertAdjacentElement('afterend', gallery);
+
+  async function loadProjects(category = 'All') {
+    const grid = document.getElementById('gallery-grid');
+    const title = document.getElementById('gallery-title');
+
+    title.textContent = category === 'All' ? 'All Projects' : category;
+    grid.innerHTML = '<p>Loading projects...</p>';
+
+    try {
+      const response = await fetch('./projects.json');
+      if (!response.ok) throw new Error('Projects not found');
+
+      const projects = await response.json();
+      const filtered = category === 'All'
+        ? projects
+        : projects.filter(p => p.category === category);
+
+      grid.innerHTML = '';
+
+      const available = filtered.filter(p => p.media);
+
+      if (!available.length) {
+        grid.innerHTML = '<p>Projects coming soon.</p>';
+        return;
+      }
+
+      available.forEach(project => {
+        const card = document.createElement('article');
+        card.className = 'gallery-project';
+
+        const video = document.createElement('video');
+        video.src = project.media;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.playsInline = true;
+
+        const heading = document.createElement('h4');
+        heading.textContent = project.title;
+
+        const description = document.createElement('p');
+        description.textContent = project.description || '';
+
+        card.append(video, heading, description);
+        grid.appendChild(card);
+      });
+    } catch (error) {
+      grid.innerHTML = '<p>Unable to load projects. Please check projects.json.</p>';
+    }
+  }
+
+  categoryCards.forEach(card => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', () => {
+      const heading = card.querySelector('h3, h2');
+      if (heading) loadProjects(heading.textContent.trim());
+      gallery.scrollIntoView({ behavior: 'smooth' });
+    });
   });
+
+  loadProjects();
 })();
